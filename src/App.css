@@ -1,0 +1,535 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #121214;
+  color: #e1e1e6;
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+.budget-app {
+  background: #202024;
+  padding: 25px;
+  border-radius: 8px;
+  width: 350px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.budget-status {
+  background: #29292e;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border-left: 4px solid #00b37e;
+}
+
+.warning-msg {
+  color: #f75a68;
+  margin: 5px 0 0 0;
+  font-size: 0.9rem;
+}
+
+.item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.item-form input {
+  background: #121214;
+  border: 1px solid #29292e;
+  padding: 10px;
+  color: white;
+  border-radius: 4px;
+}
+
+.item-form button {
+  background: #00b37e;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #29292e;
+}
+
+.price-tag {
+  margin-left: auto;
+  margin-right: 15px;
+  color: #8d8d99;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #f75a68;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.category-select {
+  background: #121214;
+  border: 1px solid #29292e;
+  padding: 10px;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* Category-specific colors */
+.tag-food {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+
+.tag-entertainment {
+  background: rgba(15c, 34, 208, 0.2);
+  color: #ab47bc;
+}
+
+.tag-utilities {
+  background: rgba(255, 152, 0, 0.2);
+  color: #ff9800;
+}
+
+.tag-transport {
+  background: rgba(33, 150, 243, 0.2);
+  color: #2196f3;
+}
+
+/* When the item-row has the completed class, change its children */
+.item-row.completed span {
+  text-decoration: line-through;
+  color: #7c7c8a;
+  transition: all 0.2s ease;
+}
+
+.item-row.completed {
+  opacity: 0.6;
+}
+
+.complete-checkbox {
+  margin-right: 10px;
+  cursor: pointer;
+  accent-color: #00b37e;
+  /* Makes the checkbox match the app's green theme */
+  width: 18px;
+  height: 18px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.filter-tabs button {
+  background: #29292e;
+  color: #a8a8b3;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.filter-tabs button:hover {
+  color: white;
+}
+
+.filter-tabs button.active {
+  background: #00b37e;
+  color: white;
+  font-weight: bold;
+}
+
+.budget-limiter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.budget-limiter input {
+  background: #121214;
+  border: 1px solid #29292e;
+  padding: 8px;
+  color: white;
+  border-radius: 4px;
+  width: 80px;
+  text-align: center;
+}
+
+.category-breakdown {
+  margin-top: 15px;
+  background: #29292e;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.category-breakdown h4 {
+  margin: 0 0 10px 0;
+  font-size: 0.95rem;
+  color: #a8a8b3;
+}
+
+.breakdown-item {
+  margin-bottom: 10px;
+}
+
+.breakdown-item:last-child {
+  margin-bottom: 0;
+}
+
+.breakdown-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.progress-bg {
+  background: #121214;
+  height: 6px;
+  width: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  /* Makes the bar slide smoothly when data updates */
+}
+
+/* Match the exact tag colors we used earlier! */
+.bar-food {
+  background: #4caf50;
+}
+
+.bar-entertainment {
+  background: #ab47bc;
+}
+
+.bar-utilities {
+  background: #ff9800;
+}
+
+.bar-transport {
+  background: #2196f3;
+}
+
+.edit-mode-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+}
+
+.edit-input-name {
+  flex: 2;
+  background: #121214;
+  border: 1px solid #00b37e;
+  padding: 6px;
+  color: white;
+  border-radius: 4px;
+}
+
+.edit-input-price {
+  flex: 1;
+  background: #121214;
+  border: 1px solid #00b37e;
+  padding: 6px;
+  color: white;
+  border-radius: 4px;
+  width: 60px;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.edit-actions button,
+.edit-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-btn {
+  color: #8d8d99;
+  transition: color 0.2s;
+}
+
+.edit-btn:hover {
+  color: #ff9800;
+}
+
+.currency-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #29292e;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.currency-selector select {
+  background: #121214;
+  border: 1px solid #00b37e;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.loading-screen {
+  color: #a8a8b3;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.bulk-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.bulk-btn {
+  flex: 1;
+  background: #29292e;
+  color: #e1e1e6;
+  border: 1px solid #323238;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.bulk-btn:hover {
+  background: #323238;
+}
+
+.bulk-btn.archive-btn {
+  border-color: #ff9800;
+  color: #ff9800;
+}
+
+.bulk-btn.archive-btn:hover {
+  background: rgba(255, 152, 0, 0.1);
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid #29292e;
+  margin: 20px 0;
+}
+
+.archive-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #a8a8b3;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 5px 0;
+  width: 100%;
+  text-align: left;
+}
+
+.archive-drawer {
+  background: #121214;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.archive-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #29292e;
+  font-size: 0.85rem;
+  color: #7c7c8a;
+}
+
+.archive-row:last-child {
+  border-bottom: none;
+}
+
+.archive-price {
+  margin-left: auto;
+  margin-right: 15px;
+}
+
+.perm-delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.history-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #121214;
+  padding: 6px 12px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.history-controls button {
+  background: #29292e;
+  border: 1px solid #323238;
+  color: white;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.history-controls button:hover:not(:disabled) {
+  background: #323238;
+}
+
+.history-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.history-counter {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #7c7c8a;
+}
+
+.category-creator-form {
+  background: #121214;
+  padding: 16px;
+  /* Increased padding for breathing room */
+  border-radius: 6px;
+  margin-top: 8px;
+  border: 1px solid #29292e;
+  box-sizing: border-box;
+  /* Crucial: ensures padding doesn't push form outside app width */
+}
+
+.category-creator-form h4 {
+  margin: 0 0 12px 0;
+  color: #e1e1e6;
+  font-size: 0.9rem;
+}
+
+.creator-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  /* Forces the row to respect the form boundaries */
+  box-sizing: border-box;
+}
+
+/* Ensure the text input grows to fill space but doesn't crush others */
+.creator-row input[type="text"]:not(.emoji-input) {
+  background: #29292e;
+  border: 1px solid #323238;
+  color: white;
+  padding: 8px;
+  border-radius: 4px;
+  flex: 2;
+  min-width: 0;
+  /* Prevents long placeholders from forcing layout overflow */
+}
+
+/* Give the emoji input a locked, predictable width */
+.creator-row .emoji-input {
+  width: 50px;
+  flex: 0 0 50px;
+  /* Don't grow, don't shrink, stay exactly 50px */
+  text-align: center;
+  background: #29292e;
+  border: 1px solid #323238;
+  color: white;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+/* Lock the color picker dimensions so it doesn't get squished to 0px */
+.creator-row .color-picker {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 34px;
+  padding: 0;
+  flex: 0 0 40px;
+  /* Force it to maintain its 40px width */
+}
+
+/* Ensure the button shrinks nicely and text stays on one line */
+.add-cat-btn {
+  background: #00b37e;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  white-space: nowrap;
+  /* Prevents "Create" text from breaking onto two lines */
+  flex: 0 0 auto;
+  /* Keep its size structural to the text inside */
+  transition: background 0.2s;
+}
+
+.add-cat-btn:hover {
+  background: #008f64;
+}
